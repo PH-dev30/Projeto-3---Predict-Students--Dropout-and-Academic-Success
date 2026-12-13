@@ -46,11 +46,14 @@ Foram utilizadas as seguintes métricas:
 
 - **Macro-F1:** avalia o equilíbrio do desempenho entre as três classes.
 - **Recall de Dropout:** mede a capacidade de identificar estudantes classificados como evadidos.
-- **Acurácia:** representa a proporção geral de classificações corretas.
 
 Também foi realizada validação cruzada estratificada de cinco folds para o Random Forest, nos três cenários, utilizando Macro-F1.
 
-A importância das variáveis foi analisada com o Random Forest no cenário B.
+A importância das variáveis foi analisada com o Random Forest no cenário C.
+
+## Importância das variáveis
+
+Foi realizada uma análise das dez variáveis mais importantes para o Random Forest no cenário C, considerando informações de matrícula e dos dois primeiros semestres.
 
 ## Resultados
 
