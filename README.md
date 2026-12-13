@@ -47,13 +47,7 @@ Foram utilizadas as seguintes métricas:
 - **Macro-F1:** avalia o equilíbrio do desempenho entre as três classes.
 - **Recall de Dropout:** mede a capacidade de identificar estudantes classificados como evadidos.
 
-Também foi realizada validação cruzada estratificada de cinco folds para o Random Forest, nos três cenários, utilizando Macro-F1.
-
-A importância das variáveis foi analisada com o Random Forest no cenário C.
-
-## Importância das variáveis
-
-Foi realizada uma análise das dez variáveis mais importantes para o Random Forest no cenário C, considerando informações de matrícula e dos dois primeiros semestres.
+Também foi realizada validação cruzada estratificada de cinco folds para o Random Forest, utilizando exclusivamente os dados de treinamento nos três cenários. O Macro-F1 foi utilizado como métrica de avaliação.
 
 ## Resultados
 
@@ -87,9 +81,9 @@ Resultados da validação cruzada estratificada de cinco folds:
 
 | Cenário | Macro-F1 médio ± desvio padrão |
 |---|---:|
-| A — Matrícula | 0,514 ± 0,010 |
-| B — Matrícula + 1º semestre | 0,647 ± 0,008 |
-| C — Matrícula + 1º e 2º semestres | **0,693 ± 0,010** |
+| A — Matrícula | 0,522 ± 0,020 |
+| B — Matrícula + 1º semestre | 0,647 ± 0,014 |
+| C — Matrícula + 1º e 2º semestres | **0,681 ± 0,014** |
 
 ### Importância das variáveis
 
@@ -101,7 +95,7 @@ Foi realizada uma análise das dez variáveis mais importantes para o Random For
 
 Os experimentos indicaram que a inclusão progressiva de informações acadêmicas melhora o desempenho dos modelos na previsão da situação dos estudantes.
 
-O Random Forest apresentou os melhores resultados de Macro-F1 nos três cenários, alcançando 0,699 no cenário C. A validação cruzada também reforçou a melhora de desempenho conforme novas informações acadêmicas foram incorporadas.
+O Random Forest apresentou os melhores resultados de Macro-F1 nos três cenários, alcançando 0,699 no cenário C. A validação cruzada também apresentou uma tendência de melhora no Macro-F1 conforme novas informações acadêmicas foram incorporadas, reforçando os resultados observados no conjunto de teste.
 
 Os resultados destacam a importância dos dados acadêmicos para a identificação de possíveis situações de evasão, embora as previsões dos modelos não devam ser utilizadas como decisões definitivas sobre a trajetória dos estudantes.
 
