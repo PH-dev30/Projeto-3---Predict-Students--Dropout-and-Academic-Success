@@ -1,20 +1,22 @@
 # Predict Students' Dropout and Academic Success
 
-Projeto de aprendizagem de máquina desenvolvido para investigar a previsão da evasão e do sucesso acadêmico de estudantes, comparando diferentes algoritmos e a disponibilidade progressiva de informações acadêmicas.
+Projeto acadêmico de aprendizagem de máquina que investiga como a disponibilidade progressiva de informações acadêmicas influencia a previsão da evasão e do sucesso acadêmico de estudantes.
+
+[![Abrir no Google Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/PH-dev30/Projeto-3---Predict-Students--Dropout-and-Academic-Success/blob/main/Predict_Students'_Dropout_and_Academic_Successipynb.ipynb)
 
 ## Pergunta de pesquisa
 
 **Como a disponibilidade progressiva de informações acadêmicas influencia o desempenho de algoritmos de aprendizagem de máquina na predição da evasão e do sucesso acadêmico de estudantes?**
 
-Para investigar essa questão, foram definidos três cenários:
+Para investigar essa questão, foram definidos três cenários experimentais:
 
-- **Cenário A — Dados de matrícula:** utiliza somente informações disponíveis no momento da matrícula.
-- **Cenário B — Matrícula + primeiro semestre:** acrescenta às informações de matrícula os dados acadêmicos do primeiro semestre.
-- **Cenário C — Matrícula + dois primeiros semestres:** utiliza as informações de matrícula e os dados acadêmicos dos dois primeiros semestres.
+- **Cenário A — Dados de matrícula:** utiliza 22 variáveis disponíveis no momento da matrícula.
+- **Cenário B — Matrícula + primeiro semestre:** acrescenta as informações acadêmicas do primeiro semestre, totalizando 28 variáveis.
+- **Cenário C — Matrícula + dois primeiros semestres:** utiliza os dados da matrícula e dos dois primeiros semestres, totalizando 34 variáveis.
 
 ## Dataset
 
-Foi utilizado o conjunto de dados **Predict Students' Dropout and Academic Success**, disponibilizado por Realinho et al. (2021).
+Foi utilizado o conjunto de dados **Predict Students' Dropout and Academic Success**, publicado por Realinho et al. (2021).
 
 O dataset contém **4.424 registros e 35 colunas**, sendo 34 variáveis preditoras e uma variável-alvo (`Target`), responsável por classificar a situação acadêmica dos estudantes em três categorias:
 
@@ -24,78 +26,103 @@ O dataset contém **4.424 registros e 35 colunas**, sendo 34 variáveis preditor
 | Dropout | 1.421 | 32,12% |
 | Enrolled | 794 | 17,95% |
 
-Na inspeção inicial, não foram identificados valores ausentes ou registros duplicados.
+Na análise inicial, não foram identificados valores ausentes ou registros duplicados.
 
-**Referência do dataset:**
+**Fonte:** Realinho et al. (2021). DOI: [10.24432/C5MC89](https://doi.org/10.24432/C5MC89).
 
-REALINHO, V. et al. Predict Students' Dropout and Academic Success. 2021. DOI: [10.24432/C5MC89](https://doi.org/10.24432/C5MC89).
+O dataset é disponibilizado sob a licença [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 
-O conjunto de dados está disponibilizado sob a licença [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+## Algoritmos e metodologia
 
-## Algoritmos utilizados
-
-Foram avaliados três algoritmos de classificação:
+Foram comparados três algoritmos de classificação:
 
 - Regressão Logística (*Logistic Regression*);
 - Árvore de Decisão (*Decision Tree*);
 - Random Forest.
 
-A avaliação considera principalmente a métrica **Macro-F1**, além do *recall* da classe `Dropout`, devido à importância de identificar estudantes em situação de possível evasão.
+A avaliação foi realizada utilizando uma divisão estratificada de 80% dos dados para treinamento e 20% para teste, com `random_state=42`.
 
-Também foi analisada a importância das variáveis para compreender quais informações contribuem para as previsões dos modelos.
+Foram utilizadas as seguintes métricas:
+
+- **Macro-F1:** avalia o equilíbrio do desempenho entre as três classes.
+- **Recall de Dropout:** mede a capacidade de identificar estudantes classificados como evadidos.
+- **Acurácia:** representa a proporção geral de classificações corretas.
+
+Também foi realizada validação cruzada estratificada de cinco folds para o Random Forest, nos três cenários, utilizando Macro-F1.
+
+A importância das variáveis foi analisada com o Random Forest no cenário B.
 
 ## Resultados
 
-Os resultados são organizados de acordo com os três cenários experimentais, permitindo comparar o desempenho dos algoritmos conforme novas informações acadêmicas são incorporadas.
+### Comparação de Macro-F1
 
-**Resumo dos resultados:**  
-[Inserir aqui os principais resultados obtidos, destacando o melhor modelo em cada cenário, os valores de Macro-F1 e o recall de Dropout.]
+Resultados obtidos no conjunto de teste:
+
+| Modelo | Cenário A | Cenário B | Cenário C |
+|---|---:|---:|---:|
+| Random Forest | **0,492** | **0,661** | **0,699** |
+| Regressão Logística | 0,458 | 0,607 | 0,673 |
+| Árvore de Decisão | 0,482 | 0,602 | 0,617 |
+
+![Comparação de Macro-F1 entre cenários e modelos](graficos/Macro%20f1%20-%20cenario%20e%20modelos.png)
+
+O Random Forest apresentou o melhor resultado de Macro-F1 nos três cenários. Também foi observada uma melhora progressiva de desempenho conforme foram adicionadas informações dos semestres acadêmicos.
+
+### Recall da classe Dropout
+
+| Modelo | Cenário A | Cenário B | Cenário C |
+|---|---:|---:|---:|
+| Random Forest | **0,599** | 0,729 | **0,768** |
+| Regressão Logística | 0,574 | **0,771** | 0,750 |
+| Árvore de Decisão | 0,542 | 0,662 | 0,676 |
+
+A Regressão Logística apresentou o maior recall da classe `Dropout` no cenário B, enquanto o Random Forest obteve os melhores resultados nos cenários A e C.
+
+### Validação cruzada — Random Forest
+
+Resultados da validação cruzada estratificada de cinco folds:
+
+| Cenário | Macro-F1 médio ± desvio padrão |
+|---|---:|
+| A — Matrícula | 0,514 ± 0,010 |
+| B — Matrícula + 1º semestre | 0,647 ± 0,008 |
+| C — Matrícula + 1º e 2º semestres | **0,693 ± 0,010** |
+
+### Importância das variáveis
+
+Foi realizada uma análise das dez variáveis mais importantes para o Random Forest no cenário B, considerando informações de matrícula e do primeiro semestre.
+
+![Top 10 variáveis mais importantes](graficos/Top%2010%20variaveis%20mais%20importantes.png)
+
+## Conclusão
+
+Os experimentos indicaram que a inclusão progressiva de informações acadêmicas melhora o desempenho dos modelos na previsão da situação dos estudantes.
+
+O Random Forest apresentou os melhores resultados de Macro-F1 nos três cenários, alcançando 0,699 no cenário C. A validação cruzada também reforçou a melhora de desempenho conforme novas informações acadêmicas foram incorporadas.
+
+Os resultados destacam a importância dos dados acadêmicos para a identificação de possíveis situações de evasão, embora as previsões dos modelos não devam ser utilizadas como decisões definitivas sobre a trajetória dos estudantes.
 
 ## Estrutura do repositório
 
-- `README.md`: documentação do projeto.
-- Notebook `.ipynb`: implementação dos experimentos, com células executadas e resultados visíveis.
-- Dataset: arquivo com os dados utilizados.
-- Figuras: gráficos gerados durante a análise.
+```text
+.
+├── README.md
+├── Predict_Students'_Dropout_and_Academic_Successipynb.ipynb
+├── dataset/
+│   └── Predict Students' Dropout and Academic Success.csv
+└── graficos/
+    ├── Macro f1 - cenario e modelos.png
+    └── Top 10 variaveis mais importantes.png
+```
 
 ## Como executar
 
-O projeto pode ser executado pelo Google Colab ou localmente em um ambiente Python com Jupyter Notebook.
+O notebook pode ser executado diretamente pelo Google Colab:
 
-### Google Colab
-
-1. Acesse o notebook disponível neste repositório.
-2. Abra o arquivo no Google Colab.
-3. Certifique-se de que o dataset esteja disponível no caminho esperado pelo notebook.
-4. Execute as células em ordem.
-
-### Execução local
-
-1. Clone este repositório:
-
-   ```bash
-   git clone URL_DO_REPOSITORIO
-   ```
-
-2. Acesse a pasta do projeto:
-
-   ```bash
-   cd NOME_DO_REPOSITORIO
-   ```
-
-3. Instale as bibliotecas utilizadas:
-
-   ```bash
-   pip install pandas numpy matplotlib scikit-learn jupyter
-   ```
-
-4. Abra o Jupyter Notebook:
-
-   ```bash
-   jupyter notebook
-   ```
-
-5. Abra o notebook do projeto e execute as células em ordem.
+1. Acesse o notebook pelo botão **Abrir no Google Colab**, no início deste documento.
+2. Execute as células em ordem.
+3. Quando solicitado, faça o upload do arquivo CSV disponível na pasta `dataset/` deste repositório.
+4. Aguarde a execução dos experimentos e a geração dos resultados.
 
 ## Tecnologias utilizadas
 
@@ -104,14 +131,15 @@ O projeto pode ser executado pelo Google Colab ou localmente em um ambiente Pyth
 - NumPy
 - Matplotlib
 - Scikit-learn
-- Google Colab / Jupyter Notebook
+- Google Colab
+- Jupyter Notebook
 
-## Autores
+## Referência
 
-Pedro Henrique de Sousa Dantas Gomes
+REALINHO, V. et al. *Predict Students' Dropout and Academic Success*. 2021. Disponível em: [https://doi.org/10.24432/C5MC89](https://doi.org/10.24432/C5MC89).
 
-## Licença e atribuição
+## Licença
 
-O dataset utilizado pertence aos seus respectivos autores e é disponibilizado sob a licença CC BY 4.0. Sua redistribuição deve preservar a atribuição original, conforme os termos da licença.
+O dataset utilizado neste projeto está disponibilizado sob a licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), permitindo sua redistribuição desde que seja fornecida a devida atribuição aos autores originais.
 
-Este projeto possui finalidade acadêmica e experimental. As previsões dos modelos não devem ser interpretadas como decisões definitivas sobre a trajetória acadêmica dos estudantes.
+Este projeto possui finalidade acadêmica e experimental.
