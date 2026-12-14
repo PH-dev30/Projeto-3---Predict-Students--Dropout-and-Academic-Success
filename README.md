@@ -26,7 +26,7 @@ O dataset contém **4.424 registros e 35 colunas**, sendo 34 variáveis preditor
 | Dropout | 1.421 | 32,12% |
 | Enrolled | 794 | 17,95% |
 
-Na análise inicial, não foram identificados valores ausentes ou registros duplicados.
+Não foram identificados valores ausentes ou registros duplicados.
 
 **Fonte:** Realinho et al. (2021). DOI: [10.24432/C5MC89](https://doi.org/10.24432/C5MC89).
 
